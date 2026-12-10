@@ -214,7 +214,7 @@ def cmd_build(args):
     if actual != expected:
         die("test application ID mismatch")
     if not args.sign:
-        print("unsigned APK: " + str(apk))
+        print("built APK (signature unchanged): " + str(apk))
         return 0
     key = state_dir() / "test.keystore"
     password_file = state_dir() / "store-pass"
