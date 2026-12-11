@@ -1,0 +1,86 @@
+{
+  "schema": 1,
+  "id": "save-mode",
+  "kind": "termux",
+  "revision": 1,
+  "version": "1.0",
+  "name": {
+    "zh": "存档模式（Save Mode）",
+    "en": "Save Mode"
+  },
+  "desc": {
+    "zh": "让 Claude Code 换会话不丢状态：给工作区一套文件化的交接条（HANDOFF.md）、记忆索引和可选的会话尾部预览，并用钩子在会话开始时只提示一行交接条路径、在压缩后重新提示、在写交接条时拦住直接编辑。装好后脚本就位，但不会自动改你的设置；在要用的工作区里跑 save-mode install 才会把钩子挂进该项目的 .claude/settings.local.json。上游 AOKAOKA/save-mode（MIT）。",
+    "en": "Keeps Claude Code state across sessions: a file-based handoff (HANDOFF.md), a memory index and an optional session-tail preview, wired through hooks that print one handoff pointer at session start, re-print it after compaction, and block direct edits to the handoff. The scripts land on install but your settings are not touched; run save-mode install inside a workspace to add the hooks to that project's .claude/settings.local.json. Upstream AOKAOKA/save-mode (MIT)."
+  },
+  "roots": [
+    "python"
+  ],
+  "bin": [
+    "save-mode"
+  ],
+  "selftest": "save-mode status --project /tmp",
+  "needs": {
+    "shizuku": false,
+    "display": false,
+    "gpu": false
+  },
+  "category": "other",
+  "license": "MIT",
+  "maintainers": [],
+  "files": {
+    "usr/bin/save-mode": {
+      "src": "bin/save-mode",
+      "mode": "755"
+    },
+    "usr/libexec/devkit/components/save-mode/first-run.sh": {
+      "src": "first-run.sh",
+      "mode": "755"
+    },
+    "usr/libexec/devkit/components/save-mode/lib/setup.py": {
+      "src": "lib/setup.py"
+    },
+    "usr/libexec/devkit/components/save-mode/scripts/handoff-inject.py": {
+      "src": "scripts/handoff-inject.py"
+    },
+    "usr/libexec/devkit/components/save-mode/scripts/handoff-store.py": {
+      "src": "scripts/handoff-store.py"
+    },
+    "usr/libexec/devkit/components/save-mode/scripts/memory-find.py": {
+      "src": "scripts/memory-find.py"
+    },
+    "usr/libexec/devkit/components/save-mode/scripts/memory-index-sync.py": {
+      "src": "scripts/memory-index-sync.py"
+    },
+    "usr/libexec/devkit/components/save-mode/scripts/memory-lint.py": {
+      "src": "scripts/memory-lint.py"
+    },
+    "usr/libexec/devkit/components/save-mode/scripts/protocol-check.py": {
+      "src": "scripts/protocol-check.py"
+    },
+    "usr/libexec/devkit/components/save-mode/scripts/save_mode_memory.py": {
+      "src": "scripts/save_mode_memory.py"
+    },
+    "usr/libexec/devkit/components/save-mode/scripts/save_mode_state.py": {
+      "src": "scripts/save_mode_state.py"
+    },
+    "usr/libexec/devkit/components/save-mode/scripts/save_mode_transcript.py": {
+      "src": "scripts/save_mode_transcript.py"
+    },
+    "usr/libexec/devkit/components/save-mode/scripts/selftest.py": {
+      "src": "scripts/selftest.py"
+    },
+    "usr/libexec/devkit/components/save-mode/scripts/session-ack.py": {
+      "src": "scripts/session-ack.py"
+    },
+    "usr/libexec/devkit/components/save-mode/scripts/session-end-capture.py": {
+      "src": "scripts/session-end-capture.py"
+    },
+    "usr/libexec/devkit/components/save-mode/scripts/session-start-context.py": {
+      "src": "scripts/session-start-context.py"
+    },
+    "usr/libexec/devkit/components/save-mode/scripts/session-start-pointer.py": {
+      "src": "scripts/session-start-pointer.py"
+    }
+  },
+  "notes": "钩子脚本原样取自 AOKAOKA/save-mode（MIT，见 LICENSE），另加 bin/save-mode 与 lib/setup.py 负责把钩子挂进 settings。故意不做的事：不自动写用户级 ~/.claude/settings.json（会和宿主 App 的用户配置校验冲突，也可能覆盖用户已有钩子），只在显式执行 save-mode install 时改指定项目的 .claude/settings.local.json，并先备份、只增删自己那几条。"
+}

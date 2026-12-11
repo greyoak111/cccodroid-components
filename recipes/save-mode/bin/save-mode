@@ -1,0 +1,26 @@
+#!/system/bin/sh
+# save-mode：开关存档模式的 Claude Code 钩子。
+#
+#   save-mode install [--scope user|local] [--project DIR]
+#   save-mode remove  [--scope user|local] [--project DIR]
+#   save-mode status  [--scope user|local] [--project DIR]
+#
+# 不带 --project 时用当前目录。不带 --scope 时默认 local。
+
+set -u
+
+SM_HOME="${SM_HOME:-$(cd "$(dirname "$0")/.." && pwd)}"
+PY="$(command -v python3 || true)"
+
+if [ -z "$PY" ]; then
+  echo "save-mode: 没找到 python3" >&2
+  exit 1
+fi
+
+cmd="${1:-}"
+case "$cmd" in
+  install|remove|status) shift ;;
+  *) echo "用法: save-mode install|remove|status [--scope user|local] [--project DIR]" >&2; exit 2 ;;
+esac
+
+exec "$PY" -I "$SM_HOME/lib/setup.py" "$cmd" --scripts "$SM_HOME/scripts" "$@"
