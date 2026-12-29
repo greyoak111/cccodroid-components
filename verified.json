@@ -1518,17 +1518,6 @@
       }
     }
   },
-  "openai-bridge": {
-    "1.0.5-r21": {
-      "3768afcf79a7": {
-        "date": "2026-11-15",
-        "device": "HONOR PNM-AN10 / Android 17",
-        "app": "cccodroid 0.7.6",
-        "checks": "installed from signed index; placed 7133, shared 0; skill openai-bridge installed; selftest exit 0: ===== 总结 ===== CCR=1.0.73 static=10.1.2 JSON/SSE=6/4 effort=OK upstream=loopback-only; removed cleanly; devkit base unchanged",
-        "by": "greyoak111"
-      }
-    }
-  },
   "pandas": {
     "3.1.1-r1": {
       "3768afcf79a7": {
