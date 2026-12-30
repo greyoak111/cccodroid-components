@@ -2,15 +2,15 @@
   "schema": 1,
   "id": "bili-groups",
   "kind": "termux",
-  "revision": 1,
-  "version": "1.0",
+  "revision": 2,
+  "version": "1.1",
   "name": {
     "zh": "B 站关注分组",
     "en": "Bilibili follow groups"
   },
   "desc": {
-    "zh": "让 Claude 帮你整理 B 站关注：列分组、建分组、批量把人移进分组、查某人在哪个组，另带「按近期投稿重新分组」的脚本。会改你账号里的分组。装好后自动注册为 MCP 服务 bili-groups；先在终端跑 bili-groups login 扫码。作者 chenshi723。",
-    "en": "Lets Claude organize your Bilibili followings: list and create follow groups, move people into groups in bulk, see which group someone is in, plus scripts to regroup by recent uploads. It changes the groups on your account. Registered as the MCP server bili-groups on install; run bili-groups login in a terminal first to sign in by QR code. By chenshi723."
+    "zh": "让 Claude 帮你整理 B 站关注：列分组、建分组、批量把人移进单个或多个分组（支持 dry_run 预览）、查某人在哪个组，另带「按近期投稿重新分组」的脚本。会改你账号里的分组。装好后自动注册为 MCP 服务 bili-groups；先在终端跑 bili-groups login 扫码。作者 chenshi723。",
+    "en": "Lets Claude organize your Bilibili followings: list and create follow groups, move people into one or more groups in bulk (with dry_run preview), see which group someone is in, plus scripts to regroup by recent uploads. It changes the groups on your account. Registered as the MCP server bili-groups on install; run bili-groups login in a terminal first to sign in by QR code. By chenshi723."
   },
   "roots": [
     "python"
@@ -19,7 +19,7 @@
     "bili-groups",
     "bili-groups-mcp"
   ],
-  "selftest": "bili-groups --help",
+  "selftest": "bili-groups selftest",
   "needs": {
     "shizuku": false,
     "display": false,
@@ -71,5 +71,5 @@
       "src": "lib/review_view.py"
     }
   },
-  "notes": "脚本来自群友 chenshi723 的一键安装包 bili-mcp-install.sh（作者授权以 Apache-2.0 收录）。相对原版只改了三处：数据目录从脚本旁的 data/ 挪到 ~/.bili-groups/data（可用 BILI_GROUPS_DATA 改）；cookie 文件一开始就以 0600 建；登录失败时不再把 cookie 值打出来。原版自己改写 ~/.claude.json 注册 MCP，这里改由 App 按 mcp 字段注册。"
+  "notes": "脚本来自群友 chenshi723 的一键安装包 bili-mcp-install.sh（作者授权以 Apache-2.0 收录）。v1.1-r2 升级修复：库函数改抛 BiliError（修复 apply_changes 重试失效、失败仍计成功、组间无休眠与重复 mid 覆盖）、原子写入 0600 凭据与缓存、HTTP 支持 gzip 解压与 IncompleteRead/截断错误转结构化重试、修复 fetch_content 断点续跑丢数据/登录失效空跑/--dyn-only 升全量跳过、修复 bili_status 未登录/失效报错与 dump 分页/去重/TSV 清洗、MCP JSON-RPC 健壮化并支持多分组与 dry_run、包装脚本按当前应用优先选二维码目录且禁用 __pycache__、新增离线 selftest（校验全部模块/segno/MCP 握手与工具调用）。"
 }
